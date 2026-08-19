@@ -14,6 +14,11 @@ async def main():
             "args": ["mathserver.py"],
             "transport": "stdio",
         },
+        "DB_Server": {
+            "command": "python",
+            "args": ["dbserver.py"],
+            "transport": "stdio",
+        },
         "Weather_Server": {
             "url": "http://127.0.0.1:8000/sse",
             "transport": "sse",
@@ -36,6 +41,12 @@ async def main():
 
     weather_response = await agent.ainvoke({"messages": ["What is the weather in Paris?"]})
     print("Weather:", weather_response["messages"][-1].content)
+
+    db_add_response = await agent.ainvoke({"messages": ["Add a note with title 'MCP Test' and content 'This note was added via the LangGraph agent during integration tests'."]})
+    print("Add Note response:", db_add_response["messages"][-1].content)
+
+    db_list_response = await agent.ainvoke({"messages": ["Show me my notes."]})
+    print("List Notes response:", db_list_response["messages"][-1].content)
 
 
 
